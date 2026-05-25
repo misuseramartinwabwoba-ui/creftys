@@ -2,17 +2,25 @@
   "name": "@creftys/legal-core",
   "version": "1.0.0",
   "private": true,
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts",
-    "clean": "rimraf dist"
+    "build": "tsup src/index.ts",
+    "clean": "rimraf dist",
+    "test": "jest --config jest.config.ts"
   },
   "dependencies": {
-    "@creftys/shared-types": "workspace:*" 
+    "@creftys/shared-types": "workspace:*"
   },
   "devDependencies": {
-    "tsup": "^8.0.0",
-    "typescript": "^5.0.0"
+    "tsup": "^8.0.0"
+  },
+  "type": "module",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
   }
 }

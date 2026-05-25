@@ -1,0 +1,3 @@
+import type { UUID } from "@creftys/shared-types";
+import type { ProfessionalCategory, ProfessionalCapabilities, ServiceRegion, VerificationLevel, Review } from "../value-objects/professional-core.vo";
+export interface Professional { id: UUID; fullName: string; phone: string; email?: string; category: ProfessionalCategory; capabilities: ProfessionalCapabilities; verificationLevel: VerificationLevel; serviceRegions: ServiceRegion[]; reviews: Review[]; averageRating: number; completedJobs: number; activeStatus: "AVAILABLE" | "BUSY" | "OFFLINE"; joinedAt: Date; updatedAt: Date; }

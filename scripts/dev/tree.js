@@ -1,6 +1,5 @@
-// scripts/dev/tree.js
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 const EXCLUDE = ['node_modules', '.git', 'dist', '.turbo', '.cache'];
 

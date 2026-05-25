@@ -1,5 +1,5 @@
 {
-  "package": "@creftys/economic-engine",
-  "error": "Command failed: pnpm --filter @creftys/economic-engine build",
-  "timestamp": "2026-05-23T14:34:26.937Z"
+  "package": "@creftys/diaspora-engine",
+  "error": "Command failed: pnpm --filter @creftys/diaspora-engine build",
+  "timestamp": "2026-05-24T12:15:37.715Z"
 }

@@ -1,0 +1,15 @@
+{
+  "name": "@creftys/api-gateway",
+  "version": "0.1.0",
+  "main": "src/wiring.ts",
+  "dependencies": {
+    "@creftys/workflow-core": "workspace:*",
+    "@creftys/cpol-core": "workspace:*",
+    "@creftys/legal-core": "workspace:*",
+    "@creftys/fraud-engine": "workspace:*",
+    "@creftys/spatial-intelligence": "workspace:*",
+    "@creftys/economic-engine": "workspace:*",
+    "@creftys/lead-routing-engine": "workspace:*",
+    "uuid": "^9.0.0"
+  }
+}

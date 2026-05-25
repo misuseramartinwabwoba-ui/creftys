@@ -1,0 +1,3 @@
+import type { Agent } from "../entities/agent.entity";
+export function canAgentOperate(agent: Agent, prop: { district: string; county?: string; parish?: string; village?: string }): boolean { return agent.defaultTerritories.some(t => { if (t.district!==prop.district) return false; if (prop.county && t.county && t.county!==prop.county) return false; if (prop.parish && t.parish && t.parish!==prop.parish) return false; if (prop.village && t.village && t.village!==prop.village) return false; return true; }); }
+export function getTerritorySpecificity(agent: Agent, district: string): number { const t = agent.defaultTerritories.find(x => x.district===district); if (!t) return 0; if (t.village) return 4; if (t.parish) return 3; if (t.county) return 2; return 1; }

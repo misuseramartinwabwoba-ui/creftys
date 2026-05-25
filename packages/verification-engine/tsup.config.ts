@@ -5,5 +5,8 @@ export default defineConfig({
   format: ["esm"],
   dts: true,
   sourcemap: true,
-  clean: true
+  clean: true,
+  splitting: false,
+  target: "es2022",
+  outDir: "dist"
 });

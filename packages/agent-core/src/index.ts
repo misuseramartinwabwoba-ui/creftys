@@ -1,0 +1,10 @@
+import type { Agent } from "./entities/agent.entity";
+export type { Agent } from "./entities/agent.entity";
+export type { AgentTier, OnboardingStatus } from "./value-objects/agent-tiers.vo";
+export type { AgentRole, Specialisation, RoleDeclaration } from "./value-objects/agent-roles.vo";
+export { ROLE_REQUIREMENTS } from "./value-objects/agent-roles.vo";
+export type { DemandTicket, DemandStatus, DelegationRequest } from "./value-objects/demand.vo";
+export { autoCreateAgent, promoteAgent } from "./services/onboarding.service";
+export { canAgentOperate, getTerritorySpecificity } from "./services/territory.service";
+export { matchDemand, delegateDemand } from "./services/demand.service";
+export { computeTrustScore } from "./services/trust.service";

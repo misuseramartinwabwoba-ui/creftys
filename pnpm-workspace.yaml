@@ -5,5 +5,8 @@ packages:
   - scripts
   - docs
 
+allowBuilds:
+  esbuild: false
+
 onlyBuiltDependencies:
   - esbuild

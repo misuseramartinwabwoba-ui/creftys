@@ -1,0 +1,12 @@
+{
+  "name": "@creftys/notification-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts",
+    "test": "jest --config jest.config.ts"
+  }
+}

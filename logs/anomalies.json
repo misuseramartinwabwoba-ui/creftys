@@ -1,8 +1,18 @@
 [
   {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/ai-orchestration-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
     "type": "NO_DEPENDENTS",
     "package": "@creftys/analytics",
     "detail": "Unused by any other package"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/audit-core",
+    "detail": "No internal deps, not depended upon"
   },
   {
     "type": "NO_DEPENDENTS",
@@ -20,13 +30,53 @@
     "detail": "Unused by any other package"
   },
   {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/cpol-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/cyborg-engine",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
     "type": "NO_DEPENDENTS",
     "package": "@creftys/database",
     "detail": "Unused by any other package"
   },
   {
     "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/diaspora-engine",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/documents-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
     "package": "@creftys/economic-engine",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/escrow-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/fraud-engine",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "NO_DEPENDENTS",
+    "package": "@creftys/geography-core",
+    "detail": "Unused by any other package"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/gis-renderer",
     "detail": "No internal deps, not depended upon"
   },
   {
@@ -40,15 +90,55 @@
     "detail": "No internal deps, not depended upon"
   },
   {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/ingestion-engine",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/integrations-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
     "type": "NO_DEPENDENTS",
     "package": "@creftys/lead-engine",
     "detail": "Unused by any other package"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/ledger-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/media-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/messaging-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/notification-core",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/payments-core",
+    "detail": "No internal deps, not depended upon"
   },
   {
     "type": "HIGH_DEPENDENCY_FANOUT",
     "package": "@creftys/property-core",
     "count": 7,
     "detail": "Too many internal deps"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/search-index",
+    "detail": "No internal deps, not depended upon"
   },
   {
     "type": "ISOLATED_PACKAGE",
@@ -61,6 +151,16 @@
     "detail": "No internal deps, not depended upon"
   },
   {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/spatial-index",
+    "detail": "No internal deps, not depended upon"
+  },
+  {
+    "type": "NO_DEPENDENTS",
+    "package": "@creftys/spatial-intelligence",
+    "detail": "Unused by any other package"
+  },
+  {
     "type": "NO_DEPENDENTS",
     "package": "@creftys/ui-system",
     "detail": "Unused by any other package"
@@ -69,5 +169,10 @@
     "type": "NO_DEPENDENTS",
     "package": "@creftys/verification-engine",
     "detail": "Unused by any other package"
+  },
+  {
+    "type": "ISOLATED_PACKAGE",
+    "package": "@creftys/workflow-core",
+    "detail": "No internal deps, not depended upon"
   }
 ]

@@ -1,0 +1,21 @@
+{
+  "name": "@creftys/CPOL",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "test": "jest --config jest.config.cjs"
+  },
+  "dependencies": {
+    "@creftys/shared-types": "workspace:*",
+    "@creftys/spatial-core": "workspace:*",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/uuid": "^10.0.0"
+  }
+}

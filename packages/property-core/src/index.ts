@@ -1,13 +1,32 @@
-// SAFE PUBLIC API SURFACE (PHASE 3 STABILIZATION)
+import type { Property } from "./entities/property.entity";
+export type { Property } from "./entities/property.entity";
+export type { Parcel } from "./entities/parcel.entity";
+export type { Title, Encumbrance } from "./entities/title.entity";
 
-export * from './entities/property';
-export { Parcel as ParcelEntity } from './entities/parcel';
-export { Title as TitleEntity } from './entities/title';
+export type {
+  PropertyType,
+  PropertyStatus,
+  VerificationStatus,
+  EncumbranceType,
+  ConstructionType,
+  ZoningIntent,
+  Area,
+  KibanjaDetails,
+  BuildingDetails,
+} from "./value-objects/property-types.vo";
+export { VALID_TENURE_TYPES, MAX_PRICE_UGX } from "./value-objects/constants.vo";
 
-export * from './identity/property-hash';
-export * from './identity/duplicate-detector';
+export { validateProperty, type ValidationResult } from "./aggregates/property.aggregate";
+export { canTransition, transitionStatus } from "./services/property-lifecycle.service";
 
-// Export stable type names. Note: `property-base.types` and `services/property.service`
-// are intentionally not re-exported here because they are currently empty modules.
-export * from './types/parcel.types';
-export * from './types/title.types';
+export type { IPropertyRepository } from "./repositories/property.repository";
+
+export { PropertyCreatedEvent } from "./events/property-created.event";
+export { PropertyVerifiedEvent } from "./events/property-verified.event";
+export { PropertyListedEvent } from "./events/property-listed.event";
+export { PropertySoldEvent } from "./events/property-sold.event";
+
+export type { CreatePropertyDTO } from "./dto/create-property.dto";
+export type { UpdatePropertyDTO } from "./dto/update-property.dto";
+export { toPropertyResponse } from "./dto/property-response.dto";
+

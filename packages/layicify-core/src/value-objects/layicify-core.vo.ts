@@ -1,0 +1,2 @@
+export type ProductCategory = "CONSTRUCTION_MATERIALS" | "FARM_TOOLS" | "FURNITURE" | "ELECTRONICS" | "HOME_APPLIANCES" | "OTHER";
+export interface Product { id: string; name: string; category: ProductCategory; priceUGX: number; description: string; images: string[]; sellerPhone: string; district: string; inStock: boolean; createdAt: Date; }

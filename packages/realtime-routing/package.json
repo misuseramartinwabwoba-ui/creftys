@@ -1,0 +1,18 @@
+{
+  "name": "@creftys/realtime-routing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsup src/index.ts"
+  },
+  "dependencies": {
+    "@creftys/api-gateway": "workspace:*",
+    "@creftys/shared-types": "workspace:*",
+    "@creftys/workflow-core": "workspace:*",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.5.1"
+  }
+}

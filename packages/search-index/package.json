@@ -1,0 +1,10 @@
+{
+  "name": "@creftys/search-index",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts",
+    "test": "jest --config jest.config.ts"
+  }
+}

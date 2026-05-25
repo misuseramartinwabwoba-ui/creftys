@@ -1,0 +1,3 @@
+export type WorkerCategory = "CONSTRUCTION_LABOURER" | "FARM_WORKER" | "DOMESTIC_WORKER" | "SECURITY_GUARD" | "DRIVER" | "CLEANER" | "OTHER";
+export type AvailabilityStatus = "AVAILABLE" | "EMPLOYED" | "OFFLINE";
+export interface Worker { id: string; fullName: string; phone: string; category: WorkerCategory; skills: string[]; experienceYears: number; district: string; availability: AvailabilityStatus; desiredSalary?: number; joinedAt: Date; }
