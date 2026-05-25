@@ -36,7 +36,7 @@
   },
   {
     "type": "ISOLATED_PACKAGE",
-    "package": "@creftys/cyborg-engine",
+    "package": "@creftys/cybong-engine",
     "detail": "No internal deps, not depended upon"
   },
   {
