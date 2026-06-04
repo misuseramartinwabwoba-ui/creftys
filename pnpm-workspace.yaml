@@ -2,11 +2,13 @@ packages:
   - apps/*
   - packages/*
   - infrastructure/*
+  - brands/*/*
   - scripts
   - docs
 
 allowBuilds:
   esbuild: false
+  sharp: set this to true or false
 
 onlyBuiltDependencies:
   - esbuild

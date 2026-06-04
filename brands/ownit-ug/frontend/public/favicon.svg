@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
+  <circle cx="50" cy="50" r="48" fill="#1A56DB" stroke="#C5960C" stroke-width="2"/>
+  <path d="M32 52 L50 32 L68 52 L62 52 L62 72 L54 72 L54 58 L46 58 L46 72 L38 72 L38 52 Z" fill="white"/>
+  <text x="50" y="88" font-size="16" font-weight="bold" fill="#C5960C" text-anchor="middle" font-family="Arial">O</text>
+</svg>

@@ -1,0 +1,269 @@
+import { SpatialEngine } from '@creftys/spatial-core';
+import 'reflect-metadata';
+import express from 'express';
+import cors from 'cors';
+import crypto from 'crypto';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import fs from 'fs';
+
+import { CreftysKernel } from '@creftys/platform-core';
+import { propertyCoreModule, getCreatePropertyUseCase } from '@creftys/property-core';
+import { LeadRoutingSubscriber } from '@creftys/lead-routing-engine';
+import { bridgeRouter } from '@creftys/bridge-core';
+import { VerificationSubscriber } from '@creftys/verification-engine';
+import { IdentityService } from '@creftys/identity-core';
+
+import { seedProperties } from './seed';
+
+// ── In‑memory event store + projection ──
+class InMemoryEventStore {
+  private events: any[] = [];
+  async append(event: any) { this.events.push(event); }
+  async getEvents(aggregateId: string): Promise<any[]> {
+    return this.events.filter(e => e.aggregateId === aggregateId || e.payload?.propertyId === aggregateId);
+  }
+  getAllEvents(): any[] { return [...this.events]; }
+}
+
+class PropertyProjection {
+  private properties = new Map<string, any>();
+  apply(event: any) {
+    const type = event.eventType || event.type;
+    if (type === 'PropertyCreated') {
+      const id = event.aggregateId || event.payload?.propertyId;
+      if (id) this.properties.set(id, { id, ...event.payload });
+    }
+  }
+  getAll() { return Array.from(this.properties.values()); }
+  getById(id: string) { return this.properties.get(id) || null; }
+}
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '10mb' }));
+
+async function main() {
+  // ── Presigned upload simulation ──
+  const UPLOAD_DIR = path.join(fileURLToPath(import.meta.url), '..', '..', 'public', 'uploads');
+  if (!fs.existsSync(UPLOAD_DIR)) {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  }
+  console.log(`📁 Uploads directory: ${UPLOAD_DIR}`);
+
+  app.get('/api/upload-url', (req, res) => {
+    const key = crypto.randomUUID();
+    const url = `http://localhost:4000/uploads/${key}`;
+    res.json({ url, key });
+  });
+
+  app.put('/uploads/:key', (req, res) => {
+    const filePath = path.join(UPLOAD_DIR, req.params.key);
+    const writeStream = fs.createWriteStream(filePath);
+    req.pipe(writeStream);
+    req.on('end', () => res.sendStatus(200));
+    req.on('error', () => res.sendStatus(500));
+  });
+
+  app.use('/uploads', express.static(UPLOAD_DIR));
+
+  // ── Kernel boot ──
+  const eventStore = new InMemoryEventStore();
+  const projection = new PropertyProjection();
+
+  const kernel = new CreftysKernel();
+  const bus = kernel.getEventBus();
+  const originalPublish = bus.publish.bind(bus);
+
+  const routingSubscriber = new LeadRoutingSubscriber(bus as any);
+  const verificationSubscriber = new VerificationSubscriber();
+
+  bus.publish = async (event: any) => {
+    if (!event.type && event.eventType) {
+      event.type = event.eventType;
+    } else if (!event.type && event.constructor && event.constructor.name) {
+      event.type = event.constructor.name;
+    }
+    await eventStore.append(event);
+    projection.apply(event);
+    const eventType = event.eventType || event.type;
+    if (routingSubscriber.subscribedTo().includes(eventType)) {
+      await routingSubscriber.handle(event);
+    }
+    if (verificationSubscriber.subscribedTo().includes(eventType)) {
+      await verificationSubscriber.handle(event);
+    }
+    return originalPublish(event);
+  };
+
+  kernel.register({ name: '@creftys/shared-types' });
+  kernel.register(propertyCoreModule);
+  await kernel.boot();
+
+  const createPropertyUseCase = getCreatePropertyUseCase();
+  const spatialEngine = new SpatialEngine();
+
+  for (const dto of seedProperties) {
+    await createPropertyUseCase.execute(dto);
+  }
+  console.log(`✅ Seed: ${seedProperties.length} properties created`);
+
+  (kernel as any).otpStore = {};
+  (kernel as any).eventStore = eventStore;
+  (kernel as any).projection = projection;
+
+  // ── Auth routes ──
+  app.post('/api/auth/request-otp', (req, res) => {
+    const { phone } = req.body;
+    if (!phone) return res.status(400).json({ error: 'phone required' });
+    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    console.log(`OTP for ${phone}: ${otp}`);
+    (kernel as any).otpStore[phone] = otp;
+    res.json({ ok: true });
+  });
+
+  app.post('/api/auth/verify-otp', (req, res) => {
+    const { phone, otp } = req.body;
+    const store = (kernel as any).otpStore || {};
+    if (store[phone] && store[phone] === otp) {
+      delete store[phone];
+      const identity = IdentityService.create('AGENT', [{ type: 'PHONE', value: phone, verified: true }]);
+      IdentityService.verifyAnchor(identity, phone, 'OTP_SYSTEM');
+      console.log();
+      res.json({ name: 'Agent ' + phone.slice(-4), trustLevel: identity.trustLevel, identityId: identity.id });
+    } else {
+      res.status(401).json({ error: 'Invalid OTP' });
+    }
+  });
+
+  // ── Property routes ──
+  app.get('/api/properties', (req, res) => {
+    const all = projection.getAll();
+    const { type, tenure, district, minPrice, maxPrice, minBeds, agent, intent } = req.query;
+    let filtered = all;
+    if (type) filtered = filtered.filter((p: any) => p.type === type);
+    if (tenure) filtered = filtered.filter((p: any) => (p.tenureType || p.tenure) === tenure);
+    if (district) filtered = filtered.filter((p: any) => p.district === district);
+    if (minPrice) filtered = filtered.filter((p: any) => (p.priceUgx || p.price) >= Number(minPrice));
+    if (maxPrice) filtered = filtered.filter((p: any) => (p.priceUgx || p.price) <= Number(maxPrice));
+    if (minBeds) filtered = filtered.filter((p: any) => p.bedrooms >= Number(minBeds));
+    if (agent) filtered = filtered.filter((p: any) => p.agentPhone === agent);
+    if (intent) filtered = filtered.filter((p: any) => p.listingIntent === intent);
+    res.json(filtered);
+  });
+
+  app.get('/api/properties/counts', (req, res) => {
+    const all = projection.getAll();
+    const counts: Record<string, number> = {};
+    for (const p of all) {
+      const district = p.district || 'Unknown';
+      counts[district] = (counts[district] || 0) + 1;
+    }
+    res.json(counts);
+  });
+
+  app.get('/api/properties/:id', (req, res) => {
+    const prop = projection.getById(req.params.id);
+    if (!prop) return res.status(404).json({ error: 'Not found' });
+    res.json(prop);
+  });
+
+  app.post('/api/properties', async (req, res) => {
+    try {
+      const p = req.body;
+      if (p.latitude && p.longitude) {
+        const cells = spatialEngine.computeCells(Number(p.latitude), Number(p.longitude));
+        p.h3CellRes12 = cells.h3;
+        p.s2CellId = cells.s2;
+        p.utmEasting = cells.utm.x;
+        p.utmNorthing = cells.utm.y;
+        p.a5CellHex = cells.a5.hex;
+      }
+      const id = await createPropertyUseCase.execute(p);
+      const created = projection.getById(id) || { id, ...p };
+      // Route through bridge for lead assignment + verification
+      bridgeRouter.handlePropertyCreated(created).catch(err => console.error("Bridge routing error:", err));
+      res.status(201).json(created);
+    } catch (e: any) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  // ── Lead routes ──
+  app.post('/api/leads', async (req, res) => {
+    const { propertyId, tenantId } = req.body;
+    if (!propertyId) return res.status(400).json({ error: 'propertyId required' });
+    const leadId = crypto.randomUUID();
+    await bus.publish({
+      type: 'PropertyCreated',
+      eventType: 'PropertyCreated',
+      aggregateId: propertyId,
+      version: 1,
+      timestamp: new Date().toISOString(),
+      payload: { propertyId, tenantId: tenantId || 'REALESTATE' }
+    });
+    res.json({ ok: true, leadId, message: 'Lead routing initiated' });
+  });
+
+  app.get('/api/leads', (req, res) => {
+    const agentPhone = req.query.agent as string;
+    const allEvents = eventStore.getAllEvents();
+    const leadCreated = allEvents.filter((e: any) => e.type === 'LeadCreated');
+    const results = leadCreated.map((e: any) => ({
+      leadId: e.payload.leadId,
+      propertyId: e.payload.propertyId,
+      buyerName: e.payload.buyerName,
+    }));
+    results.forEach((lead: any) => {
+      const claimed = allEvents.find((e: any) => e.type === 'LeadClaimed' && e.payload.leadId === lead.leadId);
+      if (claimed) {
+        lead.agentPhone = claimed.payload.agentPhone;
+        lead.agentName = claimed.payload.agentName;
+      }
+    });
+    if (agentPhone) {
+      res.json(results.filter((lead: any) => lead.agentPhone === agentPhone));
+    } else {
+      res.json(results);
+    }
+  });
+
+  app.get('/api/leads/:id/status', (req, res) => {
+    const events = eventStore.getAllEvents();
+    const initEvent = events.find(e =>
+      e.constructor?.name === 'LeadRoutingInitializedEvent' ||
+      e.eventType === 'LeadRoutingInitializedEvent'
+    );
+    if (initEvent) {
+      return res.json({
+        status: 'assigned',
+        agentId: initEvent.assignedAgentId || initEvent.payload?.assignedAgentId
+      });
+    }
+    res.json({ status: 'routing' });
+  });
+
+  app.post('/api/whatsapp-webhook', (req, res) => res.sendStatus(200));
+
+  const PORT = process.env.PORT || 4000;
+  app.listen(PORT, () => {
+    console.log(`🚀 OwnIt UG API running on http://localhost:${PORT}`);
+    console.log(`✅ Kernel booted`);
+    console.log(`✅ property-core registered via kernel adapter`);
+    console.log(`✅ lead-routing-engine bridge active`);
+  });
+}
+
+main().catch(console.error);
+
+// Add near the top, after imports
+let simpleProperties: any[] = [];
+
+// Modify the seed loop to also fill simpleProperties
+// Inside main(), after the for (const dto of seedProperties) loop, add:
+  simpleProperties = seedProperties;
+
+// Replace the GET /api/properties handler with:
+app.get('/api/properties', (req, res) => {
+  res.json(simpleProperties);
+});

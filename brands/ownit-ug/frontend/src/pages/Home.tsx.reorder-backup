@@ -1,0 +1,51 @@
+import { Link } from 'react-router-dom';
+import { HomeIcon, Key, Unlock, Building2, Sprout, Plane, ClipboardList, PiggyBank } from 'lucide-react';
+import { HeroSection } from '../components/home/HeroSection';
+import { CreftysTrustSection } from '../components/home/CreftysTrustSection';
+import { Feed } from './Feed';
+import { TrendingLocations } from '../components/home/TrendingLocations';
+import { ActionCards } from '../components/home/ActionCards';
+import { ExpertContactSection } from '../components/home/ExpertContactSection';
+
+
+const QUICK_PATHS = [
+  { label: 'For Sale', icon: HomeIcon, to: '/search?intent=FOR_SALE' },
+  { label: 'Rentals', icon: Key, to: '/search?intent=FOR_RENT' },
+  { label: 'Farmlands', icon: Sprout, to: '/search?type=FARM_LAND' },
+  { label: 'Investments', icon: PiggyBank, to: '/search?type=COMMERCIAL&verified=true' },
+  { label: 'Diaspora', icon: Plane, to: '/search?verified=true' },
+  { label: 'Instalments', icon: Unlock, to: '/installments' },
+  { label: 'Developer', icon: Building2, to: '/search?type=COMMERCIAL' },
+  { label: 'Sell', icon: ClipboardList, to: '/agent/create' },
+];
+
+function QuickPathsSection() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-6">
+      <p className="text-center text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">What are you looking for?</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {QUICK_PATHS.map(path => (
+          <Link key={path.label} to={path.to}
+            className="flex items-center gap-1.5 bg-white border rounded-full px-3.5 py-2 text-sm hover:border-[#1A56DB] hover:shadow-sm transition-all group">
+            <path.icon className="w-4 h-4 text-[#1A56DB]" />
+            <span className="text-slate-700 font-medium group-hover:text-[#1A56DB] transition">{path.label}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const Home = () => {
+  return (
+    <>
+      <HeroSection />
+      <QuickPathsSection />
+      <TrendingLocations />  
+      <ActionCards />  {/* NEW - Phase 1 */}
+      <CreftysTrustSection />
+      <ExpertContactSection />  {/* NEW - Phase 3 */}
+      <Feed />
+    </>
+  );
+};
