@@ -1,0 +1,20 @@
+{
+  "name": "ug-spaces-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "start": "node dist/index.mjs"
+  },
+  "dependencies": {
+    "@creftys/places-api": "workspace:*",
+    "@creftys/shared-types": "workspace:*",
+    "express": "^4.22.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  }
+}
