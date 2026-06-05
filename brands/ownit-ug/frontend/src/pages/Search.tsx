@@ -222,7 +222,7 @@ export default function SearchPage() {
   };
 
   const filteredProperties = useMemo(() => {
-    let r = properties.filter((p:any) => {
+    const r = properties.filter((p:any) => {
       if (hiddenIds.includes(p.id)) return false;
       if (query) {
         const s = [p.title,p.district,p.town,p.zone,p.parish,p.landmark,p.description]
