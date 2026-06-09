@@ -1,0 +1,16 @@
+{
+  "forbiddenImports": [
+    "@creftys/property-core/src/",
+    "@creftys/legal-core/src/",
+    "@creftys/verification-engine/src/",
+    "@creftys/fraud-engine/src/",
+    "@creftys/trust-engine/src/",
+    "@creftys/lead-routing-engine/src/",
+    "@creftys/commission-engine/src/",
+    "verificationLevel",
+    "trustScore",
+    "computeCommission",
+    "detectFraud",
+    "rankSearchResults"
+  ]
+}

@@ -1,19 +1,16 @@
 {
   "name": "@creftys/verification-engine",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsup src/index.ts",
-    "dev": "tsup src/index.ts --watch",
-    "test": "jest --config jest.config.ts"
-  },
+  "scripts": { "build": "tsup src/index.ts" },
   "dependencies": {
-    "@creftys/legal-core": "workspace:*",
-    "@creftys/property-core": "workspace:*",
-    "@creftys/shared-types": "workspace:*"
+    "@creftys/shared-validation": "workspace:*"
   },
   "devDependencies": {
-    "tsup": "^8.0.1"
+    "tsup": "^8.5.1",
+    "typescript": "^5.4.0"
   }
 }

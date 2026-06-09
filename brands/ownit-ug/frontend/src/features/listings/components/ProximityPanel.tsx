@@ -4,7 +4,7 @@ import {
   Factory, Landmark, TreePine, Clock, Bike, Navigation,
   Heart, Cross, Store
 } from 'lucide-react';
-import { findNearest, ROADS, HOSPITALS, SHOPPING_MALLS, WATER_BODIES, AIRPORTS, INDUSTRIAL_PARKS, WETLANDS, ESTATES } from '@creftys/geographic-data';
+// import disabled
 
 interface ProximityPanelProps {
   lat: number;

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ListingCard } from "../components/listings/ListingCard";
 
 interface CategoryPageProps { title: string; description: string; filters: Record<string,string>; }

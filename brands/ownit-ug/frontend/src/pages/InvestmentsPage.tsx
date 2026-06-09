@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { 
   TrendingUp, Briefcase, PieChart, Landmark, Building2, 
   Sprout, Plane, Wallet, ChevronRight, Sparkles, Shield, 

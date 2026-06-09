@@ -1,12 +1,12 @@
 import type { TenureType, LandlordType, TitleType } from "@creftys/legal-core";
-import type { PropertyType, PropertyStatus, VerificationStatus, KibanjaDetails, BuildingDetails } from "../value-objects/property-types.vo";
+import type { PropertyType, PropertyStatus, VerificationStatus, KibanjaDetails, BuildingDetails, ZoningIntent } from "../value-objects/property-types.vo";
 import type { Parcel } from "./parcel.entity";
 import type { Title } from "./title.entity";
 
 export interface Property {
   id: string;
   type: PropertyType;
-  tenureType: TenureType;                       // ← from legal-core
+  tenureType: TenureType;
   parcels: Parcel[];
   titles: Title[];
   status: PropertyStatus;
@@ -26,8 +26,11 @@ export interface Property {
   sellerIsDeceased?: boolean;
   lettersOfAdministrationDocumentId?: string;
   mortgageDischargeDocumentId?: string;
-  zoningIntent?: "RESIDENTIAL" | "COMMERCIAL" | "MIXED" | "AGRICULTURAL";
+  zoningIntent?: ZoningIntent;
   zoningComplianceDocumentId?: string;
+  // Future‑proof area fields (optional)
+  landAreaSqm?: number;
+  buildingAreaSqm?: number;
   createdAt: Date;
   updatedAt: Date;
 }

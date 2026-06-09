@@ -1,0 +1,6 @@
+// Add at end of properties.ts, before export default router
+router.get('/recently-verified', (req, res) => {
+  const rows = db.prepare("SELECT id, title, location, images, verifiedAt FROM properties WHERE status='active' AND verifiedAt IS NOT NULL ORDER BY verifiedAt DESC LIMIT 4").all() as any[];
+  rows.forEach(r => { r.images = JSON.parse(r.images || '[]'); });
+  res.json({ data: rows });
+});

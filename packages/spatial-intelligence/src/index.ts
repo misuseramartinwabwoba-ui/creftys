@@ -1,1 +1,3 @@
-export const VERSION = '1.0.0';
+export { GeometryRule } from './rules/geometry.rule';
+export { ReserveOverlapRule } from './rules/reserve.rule';
+// … existing exports remain untouched

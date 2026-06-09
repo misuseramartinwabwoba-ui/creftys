@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { MapPin, Star, Wifi, UtensilsCrossed, Shield } from 'lucide-react';
 
 // Temporary mock data – replace with API call later

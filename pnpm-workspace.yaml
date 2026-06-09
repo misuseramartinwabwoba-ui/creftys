@@ -1,14 +1,20 @@
 packages:
-  - apps/*
-  - packages/*
-  - infrastructure/*
-  - brands/*/*
-  - scripts
-  - docs
-
+  - 'packages/*'
+  - 'apps/*'
+  - 'cores/*'
+  - 'engines/*'
+  - 'services/*'
+  - 'spatial/*'
+  - 'integrations/*'
+  - 'ai/*'
+  - 'brands/*'                      # include the brand root
+  - 'brands/ownit-ug-v2/apps/*'     # brand apps
+  - 'brands/ownit-ug-v2/packages/*' # brand packages (if any remain)
 allowBuilds:
+  better-sqlite3: true
   esbuild: false
   sharp: false
 
 onlyBuiltDependencies:
   - esbuild
+  - "brands/ownit-ug-v2/packages/brand-facades/*"

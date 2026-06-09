@@ -3,8 +3,10 @@ import React, { createContext, useState, useEffect } from 'react';
 interface User {
   id: string;
   name: string;
-  email: string;
-  phone?: string;
+  phone: string;
+  email?: string;
+  role?: string;
+  freeTrialEnd?: string;
   savedProperties: string[];
   savedSearches: any[];
 }
@@ -16,7 +18,7 @@ interface AuthContextType {
   savedPropertyIds: string[];
   saveProperty: (propertyId: string) => Promise<void>;
   unsaveProperty: (propertyId: string) => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
+  login: (phone: string, password: string) => Promise<void>;
   logout: () => void;
   showAuthModal: boolean;
   setShowAuthModal: (show: boolean) => void;
@@ -33,7 +35,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [pendingSaveProperty, setPendingSaveProperty] = useState<string | null>(null);
 
   useEffect(() => {
-    // Check for existing session
     const token = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
     if (token && savedUser) {
@@ -48,71 +49,57 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setShowAuthModal(true);
       return;
     }
-
     try {
       const token = localStorage.getItem('token');
       const response = await fetch('/api/users/saved-properties', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ propertyId })
       });
-
       if (response.ok) {
         const updatedUser = { ...user, savedProperties: [...user.savedProperties, propertyId] };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
-        
-        alert('✓ Property saved! We\'ll send you WhatsApp updates for similar properties.');
       }
     } catch (error) {
-      console.error('Error saving property:', error);
+      console.error(error);
     }
   };
 
   const unsaveProperty = async (propertyId: string) => {
     if (!user) return;
-
     try {
       const token = localStorage.getItem('token');
       const response = await fetch('/api/users/saved-properties', {
         method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ propertyId })
       });
-
       if (response.ok) {
-        const updatedUser = { 
-          ...user, 
-          savedProperties: user.savedProperties.filter(id => id !== propertyId) 
+        const updatedUser = {
+          ...user,
+          savedProperties: user.savedProperties.filter(id => id !== propertyId)
         };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
       }
     } catch (error) {
-      console.error('Error unsaving property:', error);
+      console.error(error);
     }
   };
 
-  const login = async (email: string, password: string) => {
+  const login = async (phone: string, password: string) => {
     const response = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ phone, password })
     });
-
     if (response.ok) {
       const data = await response.json();
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
       setUser(data.user);
       setShowAuthModal(false);
-      
       if (pendingSaveProperty) {
         await saveProperty(pendingSaveProperty);
         setPendingSaveProperty(null);
@@ -148,11 +135,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
-// Custom hook to use auth context
 export const useAuth = () => {
   const context = React.useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 };

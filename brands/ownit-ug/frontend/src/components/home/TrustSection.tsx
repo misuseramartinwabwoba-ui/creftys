@@ -1,183 +1,39 @@
-import { useEffect, useState } from 'react';
-import { Shield, Award, Users, Clock, CheckCircle, BadgeCheck, Lock, Headphones } from 'lucide-react';
+import { FileText, ShieldCheck, MapPin, BadgeCheck, CheckCircle, Clock, Users } from 'lucide-react';
 
-const trustBadges = [
-  {
-    icon: Shield,
-    title: "100% Verified Properties",
-    description: "Every property is physically verified by our team",
-    color: "text-green-600"
-  },
-  {
-    icon: Award,
-    title: "10+ Years Excellence",
-    description: "Trusted by thousands of happy property owners",
-    color: "text-yellow-600"
-  },
-  {
-    icon: Users,
-    title: "50,000+ Happy Clients",
-    description: "Join our growing community of property investors",
-    color: "text-blue-600"
-  },
-  {
-    icon: Clock,
-    title: "24/7 Customer Support",
-    description: "Our team is always here to help you",
-    color: "text-purple-600"
-  },
-  {
-    icon: Lock,
-    title: "Secure Transactions",
-    description: "Bank-grade encryption for your safety",
-    color: "text-red-600"
-  },
-  {
-    icon: BadgeCheck,
-    title: "Licensed & Regulated",
-    description: "Fully compliant with real estate laws",
-    color: "text-indigo-600"
-  }
+const VERIFICATION_STEPS = [
+  { icon: FileText, title: 'Listing Submitted', description: 'Agent/broker submits property details' },
+  { icon: ShieldCheck, title: 'Documentation Review', description: 'Title, owner ID, valuation checked' },
+  { icon: MapPin, title: 'Physical Verification', description: 'Our team visits and geo‑tags property' },
+  { icon: BadgeCheck, title: 'Trust Score Generated', description: 'Based on data quality and verification' },
+  { icon: CheckCircle, title: 'Published', description: 'Visible with trust badge and verification status' },
 ];
 
-const testimonials = [
-  {
-    name: "Sarah Mukasa",
-    location: "Kampala",
-    text: "Found my dream home in just 2 weeks! The verification process gave me complete peace of mind.",
-    rating: 5
-  },
-  {
-    name: "John Okello",
-    location: "Entebbe",
-    text: "Professional team, transparent process. Highly recommend for anyone buying property in Uganda.",
-    rating: 5
-  },
-  {
-    name: "Mary Nambi",
-    location: "Jinja",
-    text: "The trust score feature is revolutionary. I knew exactly what I was getting into.",
-    rating: 5
-  }
-];
-
-export const TrustSection = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    
-    const element = document.getElementById('trust-section');
-    if (element) observer.observe(element);
-    
-    return () => observer.disconnect();
-  }, []);
-
+export function TrustSection() {
   return (
-    <section id="trust-section" className="py-16 bg-gradient-to-br from-gray-50 to-white">
-      <div className="container mx-auto px-4">
-        {/* Header */}
+    <section className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Why Choose <span className="text-green-600">OwnIt UG</span>?
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            We're building trust in African real estate through transparency and excellence
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">How <span className="text-green-600">Verification Works</span></h2>
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto mt-2">Every listing goes through a rigorous process before you see it.</p>
         </div>
-
-        {/* Trust Badges Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {trustBadges.map((badge, index) => {
-            const Icon = badge.icon;
-            return (
-              <div 
-                key={index}
-                className={`bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-start space-x-4">
-                  <div className={`${badge.color} bg-gray-50 rounded-lg p-3`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg text-gray-900 mb-1">{badge.title}</h3>
-                    <p className="text-gray-600 text-sm">{badge.description}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Testimonials */}
-        <div className="bg-green-50 rounded-2xl p-8 mb-12">
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">What Our Clients Say</h3>
-            <p className="text-gray-600">Real stories from real property owners</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-white rounded-lg p-6 shadow-sm">
-                <div className="flex mb-3">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-4">"{testimonial.text}"</p>
-                <div>
-                  <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.location}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Trust Strip / Guarantee Banner */}
-        <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-xl p-6 text-white">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center space-x-3">
-              <Headphones className="w-8 h-8" />
-              <div>
-                <p className="font-bold text-lg">100% Satisfaction Guarantee</p>
-                <p className="text-green-100 text-sm">Or your money back - No questions asked</p>
-              </div>
+        <div className="flex flex-wrap justify-center items-start gap-4 md:gap-8">
+          {VERIFICATION_STEPS.map((step, idx) => (
+            <div key={idx} className="flex-1 min-w-[150px] text-center relative">
+              <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-3"><step.icon className="w-8 h-8 text-green-600" /></div>
+              <div className="text-sm font-semibold text-slate-800">{step.title}</div>
+              <div className="text-xs text-slate-500 mt-1">{step.description}</div>
+              {idx < VERIFICATION_STEPS.length-1 && <div className="hidden md:block absolute top-8 left-[70%] w-[calc(100%-4rem)] h-0.5 bg-green-200"></div>}
             </div>
-            <div className="flex items-center space-x-6">
-              <div className="text-center">
-                <p className="text-2xl font-bold">24/7</p>
-                <p className="text-sm text-green-100">Support</p>
-              </div>
-              <div className="w-px h-10 bg-green-500"></div>
-              <div className="text-center">
-                <p className="text-2xl font-bold">100%</p>
-                <p className="text-sm text-green-100">Verified</p>
-              </div>
-              <div className="w-px h-10 bg-green-500"></div>
-              <div className="text-center">
-                <p className="text-2xl font-bold">0%</p>
-                <p className="text-sm text-green-100">Hidden Fees</p>
-              </div>
-            </div>
-            <button className="bg-white text-green-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
-              Learn More
-            </button>
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <div className="inline-flex flex-wrap justify-center gap-6 text-sm text-slate-600">
+            <span className="flex items-center gap-1"><CheckCircle className="w-4 h-4 text-green-600"/> 100% verification attempt</span>
+            <span className="flex items-center gap-1"><Clock className="w-4 h-4 text-amber-600"/> 24‑72 hour turnaround</span>
+            <span className="flex items-center gap-1"><Users className="w-4 h-4 text-blue-600"/> Team of local verifiers</span>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}

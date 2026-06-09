@@ -10,3 +10,10 @@ export const QUICK_SEARCHES = [
   { label: 'Jinja', to: '/search?q=jinja' },
   { label: 'Mbarara', to: '/search?q=mbarara' },
 ] as const;
+
+export const TRENDING_SEARCHES = [
+  { label: 'Apartments for rent', to: '/search?type=APARTMENT&intent=RENT' },
+  { label: 'Land for sale', to: '/search?type=LAND&intent=SALE' },
+  { label: 'Cheap houses', to: '/search?maxPrice=100000000' },
+  { label: 'Gated community', to: '/search?amenity=gated' },
+];

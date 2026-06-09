@@ -1,37 +1,48 @@
-export type UserRole = 'user' | 'agent' | 'owner';
+export type UserRole = 'seeker' | 'broker' | 'agency' | 'admin' | 'private_owner';
 
-export interface UserSession {
-  phone: string;
-  name: string;
-  role: UserRole;
-  trustLevel: string;
-}
-
-export function getSession(): UserSession | null {
-  try {
-    const stored = localStorage.getItem('ownit-user');
-    return stored ? JSON.parse(stored) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function setSession(session: UserSession): void {
-  localStorage.setItem('ownit-user', JSON.stringify(session));
-  localStorage.setItem('ownit-agent-phone', session.phone);
-  localStorage.setItem('ownit-agent-name', session.name);
-}
-
-export function clearSession(): void {
-  localStorage.removeItem('ownit-user');
-  localStorage.removeItem('ownit-agent-phone');
-  localStorage.removeItem('ownit-agent-name');
-}
-
-export function getRoleBadge(role: UserRole): { label: string; color: string } {
+export function getDashboardRoute(role: UserRole | string): string {
   switch (role) {
-    case 'agent': return { label: 'Agent', color: 'bg-blue-100 text-blue-700' };
-    case 'owner': return { label: 'Owner/Seller', color: 'bg-amber-100 text-amber-700' };
-    default: return { label: 'User', color: 'bg-slate-100 text-slate-600' };
+    case 'seeker': return '/dashboard';
+    case 'broker': return '/broker/dashboard';
+    case 'agency': return '/agency/dashboard';
+    case 'private_owner': return '/owner/dashboard';
+    case 'admin': return '/admin';
+    default: return '/dashboard';
   }
+}
+
+export function getPrimaryCtaLabel(role: UserRole | string): string {
+  switch (role) {
+    case 'seeker': return 'Saved Homes';
+    case 'broker':
+    case 'agency':
+    case 'private_owner': return 'List Property';
+    default: return 'Dashboard';
+  }
+}
+
+// Session management mocks (frontend-only)
+let mockSession: { user: any; isAuthenticated: boolean } = { user: null, isAuthenticated: false };
+
+export function getSession() {
+  return mockSession;
+}
+
+export function setSession(user: any, isAuthenticated: boolean = true) {
+  mockSession = { user, isAuthenticated };
+}
+
+export function clearSession() {
+  mockSession = { user: null, isAuthenticated: false };
+}
+
+export function getRoleBadge(role: string) {
+  const badges: Record<string, string> = {
+    seeker: 'Property Seeker',
+    broker: 'Licensed Broker',
+    agency: 'Real Estate Agency',
+    admin: 'Platform Admin',
+    private_owner: 'Private Owner',
+  };
+  return badges[role] || 'User';
 }

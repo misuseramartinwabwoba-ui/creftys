@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { Calculator, Wallet, Clock, CheckCircle, AlertCircle, MessageCircle, Phone, ArrowLeft } from 'lucide-react';
 import { InstallmentCalculator } from '../components/home/InstallmentCalculator';
 

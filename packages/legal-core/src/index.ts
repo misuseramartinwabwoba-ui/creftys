@@ -1,3 +1,4 @@
-import type { TenureType, LandlordType, TitleType, EncumbranceType } from "./legal.types";
-export type { TenureType, LandlordType, TitleType, EncumbranceType } from "./legal.types";
-export const VERSION = '1.0.0';
+export { MailoRule } from './rules/mailo.rule';
+export { TenureRule } from './rules/tenure.rule';
+export { SpousalConsentRule } from './rules/spousal-consent.rule';
+export type { TenureType, LandlordType, TitleType, EncumbranceType } from './legal.types';

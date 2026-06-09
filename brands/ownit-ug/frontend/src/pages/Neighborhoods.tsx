@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Building2, School, ShoppingBag, Car, TrendingUp, Home, ArrowRight } from 'lucide-react';
 

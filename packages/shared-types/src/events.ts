@@ -1,14 +1,21 @@
-export interface DomainEvent {
+/**
+ * Canonical Domain Event Envelope (Generic)
+ * All 36 economic domains must conform to this.
+ * Generic payload ensures type safety per domain.
+ */
+export interface DomainEvent<TPayload = any> {
   id: string;
   type: string;
-  domain: "property" | "agent" | "legal" | "lead";
-  payload: Record<string, unknown>;
-  timestamp: number;
-  traceId: string;
+  aggregateId: string;
+  aggregateType: string;
+  version: number;
+  timestamp: string;       // ISO‑8601 string – consistent across all domains
+  payload: TPayload;
 }
 
 export const EventTypes = {
   LEAD_CREATED: "LEAD_CREATED",
+  PROPERTY_LISTED: "PROPERTY_LISTED",
   CPOL_EVALUATED: "CPOL_EVALUATED",
   LEGAL_VALIDATED: "LEGAL_VALIDATED",
   FRAUD_ASSESSED: "FRAUD_ASSESSED",

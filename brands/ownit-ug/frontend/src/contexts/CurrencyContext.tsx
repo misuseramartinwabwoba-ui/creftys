@@ -20,7 +20,7 @@ const EXCHANGE_RATES: Record<CurrencyCode, number> = {
 };
 
 const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
-  UGX: 'USh',
+  UGX: 'Shs',
   USD: '$',
   GBP: '£',
   EUR: '€',

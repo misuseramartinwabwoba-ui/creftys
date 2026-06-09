@@ -1,0 +1,19 @@
+{
+  "name": "@ownit/api",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "nodemon src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@creftys/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "nodemon": "^3",
+    "typescript": "^5"
+  }
+}
+

@@ -5,7 +5,7 @@ export type PropertyType = "LAND" | "BUILDING" | "UNIT" | "LEASEHOLD_INTEREST";
 
 export type PropertyStatus =
   | "DRAFT" | "SUBMITTED" | "UNDER_REVIEW" | "VERIFIED"
-  | "ACTIVE" | "RESERVED" | "SOLD" | "ARCHIVED" | "REJECTED";
+  | "ACTIVE" | "LISTED" | "RESERVED" | "SOLD" | "ARCHIVED" | "REJECTED";
 
 export type VerificationStatus =
   | "UNVERIFIED" | "PENDING_DOCUMENTS" | "UNDER_REVIEW"
@@ -24,7 +24,7 @@ export interface Encumbrance {
   dischargeDocumentId?: string;
 }
 export interface KibanjaDetails {
-  landlordType: LandlordType;               // ← from legal-core
+  landlordType: LandlordType;
   landlordName: string;
   landlordConsentDocumentId?: string;
   endagaanoDocumentId: string;

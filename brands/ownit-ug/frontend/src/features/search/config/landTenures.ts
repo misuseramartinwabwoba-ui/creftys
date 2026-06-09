@@ -7,7 +7,7 @@ export const LAND_TENURES = [
 ] as const;
 
 export const CURRENCIES = [
-  { value: 'UGX', label: 'UGX', symbol: 'USh' },
+  { value: 'UGX', label: 'UGX', symbol: 'Shs' },
   { value: 'USD', label: 'USD', symbol: '$' },
   { value: 'GBP', label: 'GBP', symbol: '£' },
   { value: 'EUR', label: 'EUR', symbol: '€' },

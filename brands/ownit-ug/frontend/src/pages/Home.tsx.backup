@@ -1,0 +1,41 @@
+import { HeroSection } from '../components/home/HeroSection';
+import { WhyOwnItUG } from '../components/home/WhyOwnItUG';
+import { TrustSection } from '../components/home/TrustSection';
+import { UnderstandingTrustScores } from '../components/home/UnderstandingTrustScores';
+import { VerifiedOpportunities } from '../components/home/VerifiedOpportunities';
+import { RecentlyVerifiedThisWeek } from '../components/home/RecentlyVerifiedThisWeek';
+import { NearbyDiscoveryFeed } from '../components/home/NearbyDiscoveryFeed';
+import { PropertyIntelligencePreview } from '../components/home/PropertyIntelligencePreview';
+import { TrendingLocations } from '../components/home/TrendingLocations';
+import { LandBankingSection } from '../components/home/LandBankingSection';
+import { VerifiedProfessionalsPreview } from '../components/home/VerifiedProfessionalsPreview';
+import { TrustedAgencies } from '../components/home/TrustedAgencies'; // optional placeholder
+import { DiasporaServices } from '../components/home/DiasporaServices';
+import { BuyersLearningCenter } from '../components/home/BuyersLearningCenter';
+import { ExpertContactSection } from '../components/home/ExpertContactSection';
+import { PartnersSection } from '../components/home/PartnersSection';
+import { WhyVerificationMatters } from '../components/home/WhyVerificationMatters';
+
+export function Home() {
+  return (
+    <>
+      <HeroSection />
+      <WhyOwnItUG />
+      <TrustSection />
+      <UnderstandingTrustScores />
+      <VerifiedOpportunities />
+      <RecentlyVerifiedThisWeek />
+      <NearbyDiscoveryFeed />
+      <PropertyIntelligencePreview />
+      <TrendingLocations />
+      <LandBankingSection />
+      <VerifiedProfessionalsPreview />
+      <DiasporaServices />
+      <BuyersLearningCenter />
+      <WhyVerificationMatters />
+      <ExpertContactSection />
+      <PartnersSection />
+    </>
+  );
+}
+export default Home;

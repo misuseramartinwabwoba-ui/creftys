@@ -76,7 +76,7 @@ const INVESTMENT_CATEGORIES = [
 
 export function InvestmentsSection() {
   return (
-    <section className="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+    <section className="py-6 bg-gradient-to-b from-slate-900 to-slate-800">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-12">

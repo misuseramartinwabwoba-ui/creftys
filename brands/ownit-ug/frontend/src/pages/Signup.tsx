@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { useNavigate } from 'react-router-dom';
 import {
   Shield, Home, Briefcase, User, ChevronRight, Loader2, ArrowLeft,
@@ -137,8 +138,8 @@ export default function Signup() {
         role: selected.role,
         trustLevel: data.trustLevel || (authMethod === 'nin' ? 'VERIFIED' : 'BASIC'),
       });
-      if (selected.role === 'agent') navigate('/agent');
-      else if (selected.role === 'owner') navigate(`/owner/${encodeURIComponent(name)}`);
+      if (selected.role === 'broker') navigate('/agent-dashboard');
+      else if (selected.role === 'agency') navigate('/owner-dashboard');
       else navigate('/');
     } else {
       setError('Invalid OTP. Please try again.');

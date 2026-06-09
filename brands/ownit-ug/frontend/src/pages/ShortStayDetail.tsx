@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { MessageCircle, MapPin, Star, Wifi, UtensilsCrossed, Shield, Calendar, User, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 

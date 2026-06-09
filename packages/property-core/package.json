@@ -15,7 +15,8 @@
     "@creftys/location-core": "workspace:*",
     "@creftys/shared-types": "workspace:*",
     "@creftys/spatial-core": "workspace:*",
-    "zod": "^3.23.8"
+    "zod": "^3.23.8",
+    "@creftys/shared-validation": "workspace:*"
   },
   "devDependencies": {
     "@types/jest": "^29.5.0",

@@ -1,47 +1,53 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { seedProperties } from './seed';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { initDb } from './db/index.js';
+import professionalsRoutes from "./routes/professionals.js";
+import statsRoutes from "./routes/stats.js";
+import authRoutes from './routes/auth.js';
+import propertyRoutes from './routes/properties.js';
+import userRoutes from './routes/user.js';
+import cobrokingRoutes from './routes/cobroking.js';
+import agencyRoutes from './routes/agency.js';
+import metaRoutes from './routes/meta.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+const PORT = process.env.PORT || 4000;
 
-// Simple in-memory store
-let allProperties: any[] = [];
+if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET missing');
 
-async function main() {
-  // Seed the store
-  allProperties = seedProperties;
-  console.log(`✅ Seed: ${allProperties.length} properties loaded into memory`);
+app.use(helmet());
+app.use(cors({ 
+  origin: process.env.WEB_ORIGIN?.split(',') || true, 
+  credentials: true 
+}));
+app.use(express.json({ limit: '10mb' }));
 
-  // Get all properties (with optional filters)
-  app.get('/api/properties', (req, res) => {
-    const { district, minPrice, maxPrice, intent } = req.query;
-    let filtered = allProperties;
-    if (district) filtered = filtered.filter(p => p.district === district);
-    if (minPrice) filtered = filtered.filter(p => p.priceUgx >= Number(minPrice));
-    if (maxPrice) filtered = filtered.filter(p => p.priceUgx <= Number(maxPrice));
-    if (intent) filtered = filtered.filter(p => p.listingIntent === intent);
-    res.json(filtered);
-  });
+app.use('/api/', rateLimit({ windowMs: 15*60*1000, max: 100 }));
+app.use('/api/auth', rateLimit({ windowMs: 15*60*1000, max: 20 }));
+app.use("/api", statsRoutes);
 
-  // Get single property by ID
-  app.get('/api/properties/:id', (req, res) => {
-    const property = allProperties.find(p => p.id === req.params.id);
-    if (!property) return res.status(404).json({ error: 'Property not found' });
-    res.json(property);
-  });
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
-  // Lead endpoint (stub for now)
-  app.post('/api/leads', (req, res) => {
-    console.log('Lead received:', req.body);
-    res.json({ ok: true });
-  });
+initDb();
 
-  const PORT = process.env.PORT || 4000;
-  app.listen(PORT, () => {
-    console.log(`🚀 OwnIt UG API running on http://localhost:${PORT}`);
-  });
-}
+app.use('/api/auth', authRoutes);
+app.use("/api", statsRoutes);
+app.use('/api/properties', propertyRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/cobroking', cobrokingRoutes);
+app.use('/api', metaRoutes);
+app.use('/api/agency', agencyRoutes);
 
-main().catch(console.error);
+app.get('/health', (_, res) => res.json({ ok: true }));
+
+app.listen(PORT, () => {
+  console.log(`🚀 OwnIt UG API running on http://localhost:${PORT}`);
+});

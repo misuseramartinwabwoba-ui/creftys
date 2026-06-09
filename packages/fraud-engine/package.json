@@ -5,18 +5,12 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsup src/index.ts",
-    "test": "jest --config jest.config.ts"
+  "scripts": { "build": "tsup src/index.ts" },
+  "dependencies": {
+    "@creftys/shared-validation": "workspace:*"
   },
   "devDependencies": {
-    "@types/jest": "^29.5.0",
-    "jest": "^29.7.0",
-    "ts-jest": "^29.1.0",
-    "ts-node": "^10.9.2",
-    "tsup": "^8.5.1"
-  },
-  "dependencies": {
-    "@creftys/workflow-core": "workspace:*"
+    "tsup": "^8.5.1",
+    "typescript": "^5.4.0"
   }
 }
