@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/creftys-kernel",
+    "crates/creftys-protocol-runtime",
+    "crates/creftys-property-framework",
+    "crates/ownit-ug",
+]

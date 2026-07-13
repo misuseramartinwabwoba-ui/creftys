@@ -1,0 +1,8 @@
+[package]
+name = "creftys-kernel"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "1.0"
+heapless = "0.7"
