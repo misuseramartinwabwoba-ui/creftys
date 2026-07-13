@@ -7,4 +7,8 @@ coverage
 .env.local
 *.log
 .DS_Store
+pnpm-lock.yaml_archive/
+migrate.sh
+_archive/
+migrate.sh
 pnpm-lock.yaml
