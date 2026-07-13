@@ -12,3 +12,6 @@ migrate.sh
 _archive/
 migrate.sh
 pnpm-lock.yaml
+crates/
+Cargo.toml
+restore_kernel.sh
