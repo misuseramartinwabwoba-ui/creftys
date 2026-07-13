@@ -1,0 +1,16 @@
+{
+  "name": "@creftys/verification-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsup src/index.ts" },
+  "dependencies": {
+    "@creftys/validation-framework": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.4.0"
+  }
+}

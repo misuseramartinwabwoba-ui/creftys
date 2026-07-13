@@ -1,0 +1,24 @@
+{
+  "name": "@creftys/validation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts"
+  },
+  "dependencies": {
+    "@creftys/validation-framework": "workspace:*",
+    "@creftys/legal-core": "workspace:*",
+    "@creftys/spatial-intelligence": "workspace:*",
+    "@creftys/identity-core": "workspace:*",
+    "@creftys/fraud-engine": "workspace:*",
+    "@creftys/shared-domain": "workspace:*",
+    "@creftys/verification-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.4.0"
+  }
+}
